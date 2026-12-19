@@ -333,6 +333,22 @@
       z-index: 3;
       font-size: 9px;
     }
+    @media (max-width: 700px) {
+      .terminal {
+        top: 50%;
+        right: auto;
+        bottom: auto;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(440px, calc(100% - 32px));
+        min-width: 0;
+        height: min(640px, 90vh);
+        height: min(640px, 90svh);
+        border-width: 4px;
+      }
+      .terminal-output { min-height: 0; }
+      .terminal-open { top: 12px; right: 12px; }
+    }
     @media (min-width: 1100px) {
       body.terminal-visible { padding-right: calc(30vw + 32px); }
       body.terminal-visible .runner { width: min(760px, calc(70vw - 64px)); }
@@ -678,6 +694,7 @@
       }
       scramble(document.getElementById('profile-name'), 0, 1000);
       scramble(document.querySelector('.role'), 0, 1500);
+      document.querySelectorAll('.skill-list li').forEach(skill => scramble(skill, 0, 1000));
       reducedMotion.addEventListener('change', e => {
         if (e.matches) animations.forEach(stop => stop());
       });
@@ -746,7 +763,7 @@
       const commands = {
         help: () => 'help     Show commands\nwhoami   Show profile\nskills   List technical skills\nquests   Show project status\nsocial   List social links\ndino     Start the runner\ntheme    Toggle page theme\ncmatrix  Toggle background rain\nclear    Clear terminal output',
         whoami: () => ['#profile-name', '.role'].map(selector => { const el = document.querySelector(selector); return el.getAttribute('aria-label') || el.textContent; }).join('\n'),
-        skills: () => Array.from(document.querySelectorAll('.skill-list li'), el => el.textContent).join('\n'),
+        skills: () => Array.from(document.querySelectorAll('.skill-list li'), el => el.getAttribute('aria-label') || el.textContent).join('\n'),
         quests: () => 'No projects have been added yet.',
         social: () => Array.from(document.querySelectorAll('.social-links a'), a => a.getAttribute('aria-label') + ': ' + a.getAttribute('href')).join('\n'),
         dino: () => { const game = document.getElementById('runner-canvas'); game.dispatchEvent(new PointerEvent('pointerdown')); game.focus(); return 'Runner started. Jump with Space, Up or tap.'; },
